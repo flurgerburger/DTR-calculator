@@ -43,3 +43,6 @@ A streamlined, responsive personal time card application designed to replicate t
 
 ## How to Run
 Open [index.html](file:///d:/vsCode/DTR%20calculator/index.html) in any modern web browser (Google Chrome, Microsoft Edge, Firefox, Safari).
+OR
+Run this web app instead: https://dtr-calculator-rho.vercel.app/
+
