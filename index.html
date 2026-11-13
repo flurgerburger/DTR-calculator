@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DTR Calculator | Daily Time Record</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-manila">
+  <!-- Top App Navigation / Toolbar (Screen Only) -->
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">
+          <svg class="clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span class="punch-stamp">RECORDER #48</span>
+        </div>
+        <div>
+          <h1 class="app-title">DTR CALCULATOR</h1>
+          <p class="app-subtitle">Daily Time Record &amp; OJT Time Card System</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- OJT Goal & Progression Tracker (Editable right beside progression bar) -->
+        <div class="target-tracker" id="targetTrackerWidget">
+          <div class="tracker-info">
+            <div class="tracker-stat-block">
+              <span class="tracker-label">ACCUMULATED</span>
+              <span class="tracker-value" id="grandTotalPill">0.00 hrs</span>
+            </div>
+            <div class="tracker-goal-block">
+              <label for="inlineTargetHours" class="tracker-label">OJT GOAL:</label>
+              <div class="inline-goal-input-wrap">
+                <input type="number" id="inlineTargetHours" class="inline-goal-input" value="300" min="1" step="1" title="Directly edit target OJT hours">
+                <span class="inline-goal-unit">hrs</span>
+              </div>
+            </div>
+          </div>
+          <div class="tracker-progress-bar">
+            <div class="tracker-progress-fill" id="grandProgressBar" style="width: 0%;"></div>
+          </div>
+          <div class="tracker-sub-info">
+            <span class="tracker-percent-text" id="targetPercentText">0% Completed</span>
+            <span class="tracker-remaining-text" id="targetRemainingText">300.00 hrs remaining</span>
+          </div>
+        </div>
+
+        <!-- Utility buttons -->
+        <div class="btn-group">
+          <button class="btn btn-secondary" id="btnExportCsv" title="Export current month to CSV">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>CSV</span>
+          </button>
+          <button class="btn btn-secondary" id="btnPrintCard" title="Print-ready paper Time Card view">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            <span>Print</span>
+          </button>
+          <button class="btn btn-secondary" id="btnSettings" title="Options, theme & backup">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <span>Settings</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Multi-Card / Multi-Month Tab Strip -->
+    <div class="tabs-bar">
+      <div class="tabs-scroll-container" id="cardsTabsContainer">
+        <!-- Rendered dynamically -->
+      </div>
+      <button class="btn btn-primary btn-sm add-card-btn" id="btnNewCard">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        <span>Add Month / Card</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="app-main">
+    
+    <!-- Action Toolbar above Time Card -->
+    <div class="card-toolbar no-print">
+      <div class="toolbar-left">
+        <div class="quick-fill-group">
+          <button class="btn btn-outline btn-sm" id="btnQuickFill" title="Auto-fill weekdays with 8:00 AM - 12:00 PM / 1:00 PM - 5:00 PM">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Quick Fill Weekdays (8am-5pm)</span>
+          </button>
+          <button class="btn btn-outline btn-sm" id="btnCustomFill">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            <span>Fill Range...</span>
+          </button>
+          <button class="btn btn-outline btn-sm text-danger" id="btnClearTimes" title="Clear all time entries in this card">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            <span>Clear Card</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-center">
+        <!-- Start Cut-off: Disregard arrival minutes before official start (e.g. 6:50 credited from 7:00) -->
+        <div class="cutoff-widget" title="Disregards arrival minutes before official start time (e.g. punches at 6:50 start counting from 7:00)">
+          <label class="cutoff-toggle-label">
+            <input type="checkbox" id="chkCutoffEnabled" checked>
+            <span class="cutoff-title">Start Cut-Off:</span>
+          </label>
+          <div class="cutoff-times" id="cutoffTimesWrap">
+            <div class="cutoff-pill" title="Earliest credited morning arrival (disregards earlier minutes)">
+              <span class="cutoff-tag">AM</span>
+              <input type="text" id="cutoffAmInput" class="cutoff-time-input" value="7:00" placeholder="7:00">
+            </div>
+            <div class="cutoff-pill" title="Earliest credited afternoon arrival (disregards earlier minutes)">
+              <span class="cutoff-tag">PM</span>
+              <input type="text" id="cutoffPmInput" class="cutoff-time-input" value="1:00" placeholder="1:00">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar-right">
+        <div class="format-toggle" title="Toggle time calculation format">
+          <span class="toggle-label">Format:</span>
+          <button class="toggle-opt active" id="btnFmtDecimal" data-format="decimal">Decimal (8.50h)</button>
+          <button class="toggle-opt" id="btnFmtHhMm" data-format="hhmm">Hours &amp; Mins (8h 30m)</button>
+        </div>
+        <div class="status-indicator" id="saveStatus">
+          <span class="status-dot"></span>
+          <span class="status-text">Saved</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paper Time Card Container -->
+    <div class="time-card-wrapper">
+      <div class="paper-time-card" id="timeCardSheet">
+        
+        <!-- Authentic Top Notch / Punch Hole Element -->
+        <div class="punch-hole-strip">
+          <div class="punch-card-slot"></div>
+        </div>
+
+        <!-- Streamlined Time Card Paper Header -->
+        <header class="card-paper-header simplified-header">
+          <div class="header-simple-row">
+            <h2 class="card-main-title">DAILY TIME RECORD</h2>
+            <div class="month-selector-badge">
+              <label for="inputMonthYear" class="field-label">FOR THE MONTH OF:</label>
+              <input type="month" id="inputMonthYear" class="field-paper field-month-picker">
+            </div>
+          </div>
+        </header>
+
+        <!-- Live Monthly Calculation Summary Bar on Paper -->
+        <div class="card-summary-ribbon">
+          <div class="ribbon-box">
+            <span class="ribbon-title">REGULAR HOURS</span>
+            <span class="ribbon-val text-primary" id="cardRegularHours">0.00</span>
+          </div>
+          <div class="ribbon-divider"></div>
+          <div class="ribbon-box">
+            <span class="ribbon-title">OVERTIME HOURS</span>
+            <span class="ribbon-val text-ot" id="cardOvertimeHours">0.00</span>
+          </div>
+          <div class="ribbon-divider"></div>
+          <div class="ribbon-box highlight-total">
+            <span class="ribbon-title">TOTAL MONTHLY HOURS</span>
+            <span class="ribbon-val text-total" id="cardTotalHours">0.00</span>
+          </div>
+          <div class="ribbon-divider"></div>
+          <div class="ribbon-box">
+            <span class="ribbon-title">DAYS LOGGED</span>
+            <span class="ribbon-val" id="cardDaysLogged">0 / 31</span>
+          </div>
+        </div>
+
+        <!-- The DTR Table (Days 1 to 31) -->
+        <div class="table-container">
+          <table class="dtr-table" id="dtrTable">
+            <thead>
+              <tr class="thead-group-row">
+                <th rowspan="2" class="col-day">DAY</th>
+                <th rowspan="2" class="col-weekday">DOW</th>
+                <th colspan="2" class="col-group col-am">A.M.</th>
+                <th colspan="2" class="col-group col-pm">P.M.</th>
+                <th colspan="2" class="col-group col-ot">OVERTIME</th>
+                <th rowspan="2" class="col-total">DAILY TOTAL</th>
+                <th rowspan="2" class="col-action no-print">ACTIONS</th>
+              </tr>
+              <tr class="thead-sub-row">
+                <th class="col-sub col-in">Arrival (In)</th>
+                <th class="col-sub col-out">Departure (Out)</th>
+                <th class="col-sub col-in">Arrival (In)</th>
+                <th class="col-sub col-out">Departure (Out)</th>
+                <th class="col-sub col-in">Arrival (In)</th>
+                <th class="col-sub col-out">Departure (Out)</th>
+              </tr>
+            </thead>
+            <tbody id="dtrTableBody">
+              <!-- Dynamically populated 1 to 31 rows -->
+            </tbody>
+            <tfoot>
+              <tr class="tfoot-totals-row">
+                <td colspan="2" class="foot-total-label">MONTH TOTAL</td>
+                <td colspan="2" class="foot-am-label text-muted">A.M. Blocks</td>
+                <td colspan="2" class="foot-pm-label text-muted">P.M. Blocks</td>
+                <td colspan="2" class="foot-ot-summary">
+                  <span class="sub-label">OT Total:</span>
+                  <strong id="footOvertimeTotal">0.00 hrs</strong>
+                </td>
+                <td class="foot-grand-cell">
+                  <div class="foot-grand-box">
+                    <span class="foot-grand-label">TOTAL HOURS</span>
+                    <strong class="foot-grand-val" id="footGrandTotal">0.00</strong>
+                  </div>
+                </td>
+                <td class="no-print"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+
+      </div>
+    </div>
+
+    <!-- Multi-Card / All Cards Grand Summary Dashboard (Screen Only) -->
+    <section class="grand-summary-section no-print">
+      <div class="summary-section-header">
+        <div class="section-title-wrap">
+          <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <div>
+            <h3 class="section-title">ALL TIME CARDS &bull; GRAND TOTAL SUMMARY</h3>
+            <p class="section-desc">Consolidated hours across all recorded months/pay periods for your OJT or work evaluation</p>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btnTargetSettings">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+          <span>Adjust OJT Target</span>
+        </button>
+      </div>
+
+      <!-- Stat Cards Grid -->
+      <div class="stats-overview-grid">
+        <div class="stat-card">
+          <span class="stat-label">TOTAL TIME CARDS</span>
+          <span class="stat-value" id="dashTotalCards">1</span>
+          <span class="stat-sub" id="dashMonthRange">1 Month active</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">TOTAL REGULAR HOURS</span>
+          <span class="stat-value text-primary" id="dashTotalRegular">0.00</span>
+          <span class="stat-sub">Across all cards</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">TOTAL OVERTIME HOURS</span>
+          <span class="stat-value text-ot" id="dashTotalOvertime">0.00</span>
+          <span class="stat-sub">Approved OT</span>
+        </div>
+
+        <div class="stat-card highlight-card">
+          <span class="stat-label">OVERALL ACCUMULATED HOURS</span>
+          <span class="stat-value text-total" id="dashTotalHours">0.00</span>
+          <span class="stat-sub" id="dashTargetProgressText">0% of target (300h)</span>
+        </div>
+      </div>
+
+      <!-- Cards Table Overview -->
+      <div class="cards-table-container">
+        <table class="cards-table">
+          <thead>
+            <tr>
+              <th>MONTH / CARD</th>
+              <th>DAYS LOGGED</th>
+              <th>REGULAR HRS</th>
+              <th>OVERTIME HRS</th>
+              <th>TOTAL HRS</th>
+              <th class="text-right">ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="cardsSummaryTableBody">
+            <!-- Rendered dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fill Range Modal -->
+  <div class="modal-backdrop" id="modalFillRange" style="display: none;">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Fill Schedule by Date Range</h3>
+        <button class="modal-close" data-close="modalFillRange">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">Apply recurring time blocks across a range of days (e.g. standard office or OJT hours).</p>
+        
+        <div class="modal-form-grid">
+          <div class="form-group">
+            <label class="form-label">From Day:</label>
+            <input type="number" id="fillFromDay" class="form-control" min="1" max="31" value="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">To Day:</label>
+            <input type="number" id="fillToDay" class="form-control" min="1" max="31" value="31">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Days to apply:</label>
+          <div class="checkbox-options">
+            <label class="checkbox-pill"><input type="checkbox" id="fillWeekdaysOnly" checked> Weekdays Only (Mon-Fri)</label>
+            <label class="checkbox-pill"><input type="checkbox" id="fillSaturdays"> Include Saturdays</label>
+            <label class="checkbox-pill"><input type="checkbox" id="fillOverwrite" checked> Overwrite existing values</label>
+          </div>
+        </div>
+
+        <div class="modal-time-inputs">
+          <div class="time-block-group">
+            <span class="time-block-title">A.M. Session</span>
+            <div class="time-block-row">
+              <label>In: <input type="text" id="fillAmIn" class="form-control" value="8:00" placeholder="8:00"></label>
+              <label>Out: <input type="text" id="fillAmOut" class="form-control" value="12:00" placeholder="12:00"></label>
+            </div>
+          </div>
+
+          <div class="time-block-group">
+            <span class="time-block-title">P.M. Session</span>
+            <div class="time-block-row">
+              <label>In: <input type="text" id="fillPmIn" class="form-control" value="1:00" placeholder="1:00"></label>
+              <label>Out: <input type="text" id="fillPmOut" class="form-control" value="5:00" placeholder="5:00"></label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close="modalFillRange">Cancel</button>
+        <button class="btn btn-primary" id="btnApplyFillRange">Apply to Time Card</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & Backup Modal -->
+  <div class="modal-backdrop" id="modalSettings" style="display: none;">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Settings &amp; Backup</h3>
+        <button class="modal-close" data-close="modalSettings">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-section">
+          <h4 class="settings-subtitle">Appearance &amp; Card Style</h4>
+          <div class="theme-picker">
+            <button class="theme-option theme-opt-manila active" data-theme="theme-manila">
+              <span class="theme-swatch manila-swatch"></span>
+              <span class="theme-name">Classic Manila (Authentic Cardstock)</span>
+            </button>
+            <button class="theme-option theme-opt-white" data-theme="theme-white">
+              <span class="theme-swatch white-swatch"></span>
+              <span class="theme-name">Crisp Office White</span>
+            </button>
+            <button class="theme-option theme-opt-dark" data-theme="theme-dark">
+              <span class="theme-swatch dark-swatch"></span>
+              <span class="theme-name">Dark Mode (Punch Display)</span>
+            </button>
+          </div>
+        </div>
+
+
+        <div class="settings-section">
+          <h4 class="settings-subtitle">Data Backup &amp; Storage</h4>
+          <p class="modal-intro">Your records are stored securely in your browser's LocalStorage. You can export a JSON backup or restore past data.</p>
+          <div class="backup-actions">
+            <button class="btn btn-outline" id="btnExportJson">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>Export JSON Backup</span>
+            </button>
+            <label class="btn btn-outline btn-file-label">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              <span>Import JSON File</span>
+              <input type="file" id="inputImportJson" accept=".json" style="display: none;">
+            </label>
+            <button class="btn btn-outline text-danger" id="btnResetAllData">
+              <span>Reset All Records</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" data-close="modalSettings">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

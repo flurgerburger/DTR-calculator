@@ -1,0 +1,1772 @@
+/* ==========================================================================
+   DTR CALCULATOR - TIME CARD STYLESHEET
+   Authentic Retro Time Recorder Aesthetic & Responsive Design
+   ========================================================================== */
+
+:root {
+  /* Manila Cardstock Palette (Default Authentic) */
+  --bg-app: #e8ebed;
+  --bg-card: #fdf6e6;
+  --bg-card-stripe: #faf0d8;
+  --card-border: #b89868;
+  --card-rule: #8f3423;
+  --card-subrule: #b87c71;
+  --text-main: #1e242b;
+  --text-muted: #6b6357;
+  --text-red: #9e2a2b;
+  --text-blue: #1d4e89;
+  --stamp-ink: #7b1d1d;
+  --highlight-ot: #fff1d6;
+  --ot-border: #e27d60;
+  --weekend-bg: #f4ebd6;
+  
+  /* Primary & Accent colors */
+  --primary: #c2593f;
+  --primary-hover: #a8472f;
+  --primary-light: #fbeee8;
+  --accent: #1d4e89;
+  --accent-light: #e8eff7;
+  
+  /* UI Surface & Elevation */
+  --header-bg: #1f2937;
+  --header-text: #f9fafb;
+  --border-light: #e5e7eb;
+  --surface-white: #ffffff;
+  --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'DM Mono', 'Courier Prime', monospace;
+  --font-serif: 'Space Grotesk', serif;
+}
+
+/* Theme: Crisp White */
+body.theme-white {
+  --bg-app: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-card-stripe: #f8fafc;
+  --card-border: #cbd5e1;
+  --card-rule: #2563eb;
+  --card-subrule: #93c5fd;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-red: #dc2626;
+  --text-blue: #2563eb;
+  --stamp-ink: #1e3a8a;
+  --highlight-ot: #fef3c7;
+  --ot-border: #f59e0b;
+  --weekend-bg: #f1f5f9;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-light: #eff6ff;
+}
+
+/* Theme: Dark Mode */
+body.theme-dark {
+  --bg-app: #0f172a;
+  --bg-card: #1e293b;
+  --bg-card-stripe: #172033;
+  --card-border: #334155;
+  --card-rule: #f97316;
+  --card-subrule: #64748b;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-red: #fb7185;
+  --text-blue: #38bdf8;
+  --stamp-ink: #f59e0b;
+  --highlight-ot: #3b2816;
+  --ot-border: #f97316;
+  --weekend-bg: #131b2e;
+  --primary: #f97316;
+  --primary-hover: #ea580c;
+  --primary-light: #2d1f14;
+  --surface-white: #1e293b;
+  --border-light: #334155;
+  --header-bg: #0b1120;
+}
+
+/* ==========================================================================
+   Base & Reset
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 14px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   Screen App Header & Toolbar
+   ========================================================================== */
+.app-header {
+  background-color: var(--header-bg);
+  color: var(--header-text);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.clock-icon {
+  width: 22px;
+  height: 22px;
+  stroke: #fca311;
+}
+
+.punch-stamp {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fca311;
+}
+
+.app-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.app-subtitle {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-top: 1px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* OJT Target Tracker Widget */
+.target-tracker {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 8px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: all 0.2s ease;
+  min-width: 260px;
+}
+
+.target-tracker:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.tracker-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.tracker-stat-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tracker-goal-block {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 3px 8px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tracker-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #94a3b8;
+}
+
+.tracker-value {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 14px;
+  color: #38bdf8;
+}
+
+.inline-goal-input-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.inline-goal-input {
+  width: 58px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  color: #fca311;
+  text-align: center;
+  padding: 1px 4px;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.inline-goal-input:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #fca311;
+}
+
+.inline-goal-input:focus {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #fca311;
+  box-shadow: 0 0 0 2px rgba(252, 163, 17, 0.3);
+}
+
+.inline-goal-unit {
+  font-size: 11px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.tracker-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.tracker-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #10b981);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.tracker-sub-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+}
+
+.tracker-percent-text {
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.tracker-remaining-text {
+  color: #94a3b8;
+}
+
+/* Buttons */
+.btn-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f3f4f6;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--text-main);
+  border-color: var(--card-border);
+}
+
+.btn-outline:hover {
+  background-color: var(--bg-card-stripe);
+  border-color: var(--text-main);
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.text-danger {
+  color: #dc2626 !important;
+}
+
+.text-danger:hover {
+  background-color: #fee2e2 !important;
+  border-color: #ef4444 !important;
+}
+
+/* ==========================================================================
+   Multi-Card Tabs Strip
+   ========================================================================== */
+.tabs-bar {
+  background: rgba(0, 0, 0, 0.25);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 6px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.tabs-scroll-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
+}
+
+.tabs-scroll-container::-webkit-scrollbar {
+  height: 4px;
+}
+
+.tabs-scroll-container::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius: 4px;
+}
+
+.card-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #d1d5db;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.card-tab:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.card-tab.active {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border-color: var(--primary);
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.tab-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: rgba(0,0,0,0.1);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.tab-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  font-size: 13px;
+  line-height: 1;
+  color: #9ca3af;
+  margin-left: 2px;
+}
+
+.tab-close:hover {
+  background: rgba(220, 38, 38, 0.2);
+  color: #ef4444;
+}
+
+.card-tab.active .tab-close {
+  color: var(--text-muted);
+}
+
+.card-tab.active .tab-close:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* ==========================================================================
+   Main Application & Toolbar
+   ========================================================================== */
+.app-main {
+  flex: 1;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 24px 60px;
+}
+
+.card-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.quick-fill-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Toolbar Center: Cut-Off Controls */
+.toolbar-center {
+  display: flex;
+  align-items: center;
+}
+
+.cutoff-widget {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-white);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 3px 10px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.cutoff-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cutoff-toggle-label input[type="checkbox"] {
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.cutoff-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--card-rule);
+  letter-spacing: 0.3px;
+}
+
+.cutoff-times {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.2s ease;
+}
+
+.cutoff-times.disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.cutoff-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-card-stripe);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+
+.cutoff-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.cutoff-time-input {
+  width: 44px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-main);
+  background: transparent;
+  border: none;
+  text-align: center;
+  outline: none;
+  padding: 1px 0;
+}
+
+.cutoff-time-input:focus {
+  background: #ffffff;
+  box-shadow: 0 0 0 1.5px var(--primary);
+  border-radius: 2px;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.format-toggle {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface-white);
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 2px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.toggle-label {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0 8px;
+  color: var(--text-muted);
+}
+
+.toggle-opt {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.toggle-opt.active {
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #10b981;
+  transition: background-color 0.2s ease;
+}
+
+.status-dot.saving {
+  background-color: #f59e0b;
+}
+
+/* ==========================================================================
+   Paper Time Card Outer Shell & Aesthetics
+   ========================================================================== */
+.time-card-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.paper-time-card {
+  width: 100%;
+  max-width: 960px;
+  background-color: var(--bg-card);
+  border: 2px solid var(--card-border);
+  box-shadow: var(--shadow-card);
+  padding: 30px 36px 36px;
+  position: relative;
+  border-radius: 4px;
+  /* Authentic subtle card stock texture */
+  background-image: 
+    linear-gradient(rgba(0, 0, 0, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.015) 1px, transparent 1px);
+  background-size: 20px 20px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Punch Hole Notch at Top */
+.punch-hole-strip {
+  display: flex;
+  justify-content: center;
+  margin-top: -30px;
+  margin-bottom: 12px;
+}
+
+.punch-card-slot {
+  width: 48px;
+  height: 12px;
+  background: #374151;
+  border-radius: 0 0 6px 6px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+  border: 1px solid var(--card-border);
+  border-top: none;
+}
+
+/* ==========================================================================
+   Streamlined Time Card Paper Header
+   ========================================================================== */
+.card-paper-header.simplified-header {
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--card-rule);
+}
+
+.header-simple-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.card-main-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  color: var(--card-rule);
+  text-transform: uppercase;
+}
+
+.month-selector-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-card-stripe);
+  padding: 6px 14px;
+  border: 1.5px solid var(--card-rule);
+  border-radius: 6px;
+}
+
+.month-selector-badge .field-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  color: var(--card-rule);
+  font-family: var(--font-mono);
+}
+
+.field-paper {
+  background: transparent;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+  padding: 2px 6px;
+  outline: none;
+}
+
+.field-month-picker {
+  cursor: pointer;
+  font-weight: 700;
+  border-bottom: 1.5px solid var(--card-rule);
+}
+
+/* ==========================================================================
+   Live Monthly Ribbon Summary (On Paper)
+   ========================================================================== */
+.card-summary-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background-color: var(--bg-card-stripe);
+  border: 1.5px solid var(--card-rule);
+  border-radius: 4px;
+  padding: 10px 16px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.ribbon-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ribbon-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.ribbon-val {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.ribbon-divider {
+  width: 1px;
+  height: 28px;
+  background-color: var(--card-subrule);
+}
+
+.text-primary {
+  color: var(--text-blue) !important;
+}
+
+.text-ot {
+  color: var(--stamp-ink) !important;
+}
+
+.text-total {
+  color: var(--card-rule) !important;
+}
+
+.highlight-total {
+  background: rgba(194, 89, 63, 0.1);
+  padding: 4px 12px;
+  border-radius: 4px;
+  border: 1px dashed var(--card-rule);
+}
+
+/* ==========================================================================
+   The DTR Table (Classic Time Recorder Grid)
+   ========================================================================== */
+.table-container {
+  overflow-x: auto;
+  border: 2px solid var(--card-rule);
+  background: var(--bg-card);
+  margin-bottom: 20px;
+}
+
+.dtr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Table Headers */
+.dtr-table thead {
+  background-color: var(--bg-card-stripe);
+}
+
+.dtr-table th {
+  border: 1px solid var(--card-rule);
+  font-weight: 700;
+  padding: 6px 4px;
+  color: var(--card-rule);
+  letter-spacing: 0.5px;
+}
+
+.thead-group-row th {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  background-color: rgba(143, 52, 35, 0.08);
+}
+
+.col-day {
+  width: 44px;
+}
+
+.col-weekday {
+  width: 48px;
+}
+
+.col-group {
+  width: 180px;
+}
+
+.col-total {
+  width: 95px;
+  background: rgba(143, 52, 35, 0.12) !important;
+}
+
+.col-action {
+  width: 50px;
+}
+
+.thead-sub-row th {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 4px 2px;
+}
+
+/* Table Body Rows */
+.dtr-table tbody tr {
+  border-bottom: 1px solid var(--card-subrule);
+  transition: background-color 0.1s ease;
+}
+
+.dtr-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.dtr-table td {
+  border-right: 1px solid var(--card-subrule);
+  padding: 3px 2px;
+  vertical-align: middle;
+}
+
+/* Day & Weekday Cells */
+.cell-day {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--card-rule);
+  border-right: 2px solid var(--card-rule) !important;
+}
+
+.cell-weekday {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-right: 2px solid var(--card-rule) !important;
+}
+
+/* Weekend Rows */
+tr.row-weekend {
+  background-color: var(--weekend-bg);
+}
+
+tr.row-weekend .cell-day,
+tr.row-weekend .cell-weekday {
+  color: #9c5c36;
+}
+
+/* Incomplete Time Warning */
+tr.row-incomplete {
+  box-shadow: inset 3px 0 0 #f59e0b;
+}
+
+/* Has Overtime Highlight */
+tr.row-has-ot .cell-ot {
+  background-color: var(--highlight-ot);
+}
+
+/* Time Input Fields Inside Grid */
+.time-input {
+  width: 100%;
+  max-width: 82px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-main);
+  text-align: center;
+  padding: 4px 2px;
+  outline: none;
+  transition: all 0.15s ease;
+  letter-spacing: 0.5px;
+}
+
+.time-input::placeholder {
+  color: rgba(0, 0, 0, 0.25);
+  font-size: 11px;
+}
+
+.time-input:hover {
+  border-color: rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.time-input:focus {
+  background: #ffffff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(194, 89, 63, 0.25);
+}
+
+.time-input:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  background: transparent;
+}
+
+.time-input.is-clamped {
+  border-bottom: 1.5px dashed #f59e0b !important;
+  color: #b45309;
+  font-weight: 700;
+}
+
+/* Column specific borders */
+.cell-am-out, .cell-pm-out, .cell-ot-out {
+  border-right: 2px solid var(--card-rule) !important;
+}
+
+/* Daily Total Cell */
+.cell-total {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--text-main);
+  background-color: rgba(0, 0, 0, 0.02);
+  border-right: 2px solid var(--card-rule) !important;
+  white-space: nowrap;
+}
+
+.cell-total.has-hours {
+  color: var(--stamp-ink);
+  font-weight: 800;
+}
+
+/* Row Action Buttons */
+.row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.btn-row-action {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 2px;
+  border-radius: 3px;
+  opacity: 0.6;
+  transition: all 0.15s ease;
+}
+
+.btn-row-action:hover {
+  opacity: 1;
+  color: var(--text-main);
+  background: rgba(0,0,0,0.06);
+}
+
+.btn-row-action.btn-row-clear:hover {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+/* Table Footer Summary Row */
+.dtr-table tfoot {
+  background-color: var(--bg-card-stripe);
+  border-top: 2px solid var(--card-rule);
+}
+
+.tfoot-totals-row td {
+  padding: 8px 6px;
+  border-top: 2px solid var(--card-rule);
+  border-bottom: 2px solid var(--card-rule);
+}
+
+.foot-total-label {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--card-rule);
+  border-right: 2px solid var(--card-rule) !important;
+}
+
+.foot-ot-summary {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border-right: 2px solid var(--card-rule) !important;
+}
+
+.foot-ot-summary .sub-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.foot-grand-cell {
+  background-color: rgba(143, 52, 35, 0.1) !important;
+  border-right: 2px solid var(--card-rule) !important;
+}
+
+.foot-grand-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.foot-grand-label {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--card-rule);
+  font-family: var(--font-mono);
+}
+
+.foot-grand-val {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--stamp-ink);
+}
+
+
+/* ==========================================================================
+   Grand Summary Dashboard (Screen Only)
+   ========================================================================== */
+.grand-summary-section {
+  background: var(--surface-white);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  margin-top: 10px;
+}
+
+.summary-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.section-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-icon {
+  width: 28px;
+  height: 28px;
+  stroke: var(--primary);
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: 0.5px;
+}
+
+.section-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Stat Cards Overview */
+.stats-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background-color: var(--bg-card-stripe);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-main);
+}
+
+.stat-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.highlight-card {
+  background: linear-gradient(135deg, rgba(194, 89, 63, 0.1), rgba(30, 41, 59, 0.03));
+  border-color: var(--primary);
+}
+
+/* Cards Table Overview */
+.cards-table-container {
+  overflow-x: auto;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+}
+
+.cards-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+}
+
+.cards-table th {
+  background: var(--bg-card-stripe);
+  padding: 10px 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-light);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.cards-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: middle;
+}
+
+.cards-table tr:last-child td {
+  border-bottom: none;
+}
+
+.cards-table tr:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.table-card-title {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.table-card-period {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* ==========================================================================
+   Modals & Dialogs
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-dialog {
+  background: var(--surface-white);
+  border-radius: 10px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: var(--text-main);
+}
+
+.modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.modal-intro {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.modal-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.form-control {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  padding: 7px 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  background: var(--bg-card-stripe);
+  color: var(--text-main);
+  outline: none;
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  background: #ffffff;
+}
+
+.checkbox-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.checkbox-pill {
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.modal-time-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  background: var(--bg-card-stripe);
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.time-block-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.time-block-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.time-block-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.time-block-row label {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.time-block-row input {
+  max-width: 105px;
+}
+
+.modal-footer {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Settings Theme Picker */
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 16px;
+}
+
+.settings-section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.settings-subtitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.theme-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  background: var(--bg-card-stripe);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.theme-option:hover {
+  border-color: var(--primary);
+}
+
+.theme-option.active {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  font-weight: 600;
+}
+
+.theme-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid rgba(0,0,0,0.2);
+  flex-shrink: 0;
+}
+
+.manila-swatch {
+  background: #fdf6e6;
+  border-color: #b89868;
+}
+
+.white-swatch {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+.dark-swatch {
+  background: #1e293b;
+  border-color: #475569;
+}
+
+.input-with-unit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.unit-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-file-label {
+  cursor: pointer;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Toast Notifications
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  background: #1f2937;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  animation: toastIn 0.25s ease-out;
+  border-left: 4px solid var(--primary);
+}
+
+.toast.toast-success {
+  border-left-color: #10b981;
+}
+
+.toast.toast-warning {
+  border-left-color: #f59e0b;
+}
+
+.toast.toast-danger {
+  border-left-color: #ef4444;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   PRINT STYLES (@media print)
+   Exact Paper Time Card (8.5x11" / A4)
+   ========================================================================== */
+@media print {
+  @page {
+    size: portrait;
+    margin: 8mm 8mm 8mm 8mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10pt;
+  }
+
+  /* Hide screen-only controls */
+  .no-print,
+  .app-header,
+  .card-toolbar,
+  .grand-summary-section,
+  .modal-backdrop,
+  .toast-container,
+  .col-action,
+  .cell-action {
+    display: none !important;
+  }
+
+  .app-main {
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .time-card-wrapper {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  .paper-time-card {
+    box-shadow: none !important;
+    border: 1.5pt solid #000000 !important;
+    padding: 12px 14px 14px !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+
+  .punch-hole-strip {
+    display: none !important;
+  }
+
+  .card-main-title {
+    font-size: 16pt !important;
+    letter-spacing: 2px !important;
+    color: #000000 !important;
+    margin-top: 2px !important;
+  }
+
+  .divider-line {
+    background-color: #000000 !important;
+  }
+
+  .card-fields-grid {
+    gap: 6px !important;
+  }
+
+  .field-label {
+    font-size: 8.5pt !important;
+    color: #000000 !important;
+  }
+
+  .field-underline-wrap {
+    border-bottom: 1pt solid #000000 !important;
+  }
+
+  .field-paper {
+    font-size: 9pt !important;
+    padding: 1px 2px !important;
+    color: #000000 !important;
+  }
+
+  .card-summary-ribbon {
+    background: #f8f8f8 !important;
+    border: 1pt solid #000000 !important;
+    padding: 6px 10px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .ribbon-title {
+    font-size: 7.5pt !important;
+  }
+
+  .ribbon-val {
+    font-size: 11pt !important;
+    color: #000000 !important;
+  }
+
+  .table-container {
+    border: 1.5pt solid #000000 !important;
+    margin-bottom: 10px !important;
+  }
+
+  .dtr-table {
+    font-size: 8pt !important;
+  }
+
+  .dtr-table th {
+    border: 0.75pt solid #000000 !important;
+    color: #000000 !important;
+    padding: 2px 1px !important;
+    font-size: 7.5pt !important;
+    background: #f0f0f0 !important;
+  }
+
+  .dtr-table td {
+    border: 0.5pt solid #777777 !important;
+    padding: 1.5px 1px !important;
+  }
+
+  .cell-day, .cell-weekday {
+    border-right: 1pt solid #000000 !important;
+    color: #000000 !important;
+    font-size: 8pt !important;
+  }
+
+  .cell-am-out, .cell-pm-out, .cell-ot-out, .cell-total {
+    border-right: 1pt solid #000000 !important;
+  }
+
+  .time-input {
+    font-size: 8pt !important;
+    padding: 0 !important;
+    color: #000000 !important;
+    max-width: 100% !important;
+    border: none !important;
+  }
+
+  .time-input::-webkit-calendar-picker-indicator {
+    display: none !important;
+    opacity: 0 !important;
+  }
+
+  .cell-total {
+    font-size: 8pt !important;
+    color: #000000 !important;
+  }
+
+  .tfoot-totals-row td {
+    border-top: 1.5pt solid #000000 !important;
+    border-bottom: 1.5pt solid #000000 !important;
+    padding: 3px 2px !important;
+  }
+}
+
+/* ==========================================================================
+   Responsive Adaptations (Tablet & Mobile)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header-actions {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .target-tracker {
+    flex: 1;
+  }
+
+  .paper-time-card {
+    padding: 16px 12px 24px;
+  }
+
+  .field-row-cols {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .card-summary-ribbon {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ribbon-divider {
+    display: none;
+  }
+
+  .time-input {
+    font-size: 11px;
+    padding: 4px 1px;
+  }
+
+  .signature-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 0;
+  }
+
+  .stats-overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .toolbar-center {
+    justify-content: center;
+  }
+
+  .toolbar-right {
+    justify-content: space-between;
+  }
+}
