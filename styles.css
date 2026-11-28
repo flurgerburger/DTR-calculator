@@ -98,6 +98,8 @@ body.theme-dark {
 html {
   font-size: 14px;
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -108,6 +110,8 @@ body {
   display: flex;
   flex-direction: column;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 /* ==========================================================================
@@ -337,6 +341,14 @@ body {
   width: 15px;
   height: 15px;
   flex-shrink: 0;
+}
+
+.btn-text-short {
+  display: none;
+}
+
+.btn-text-full {
+  display: inline;
 }
 
 .btn-primary {
@@ -831,6 +843,10 @@ body {
   border: 2px solid var(--card-rule);
   background: var(--bg-card);
   margin-bottom: 20px;
+}
+
+.mobile-table-hint {
+  display: none;
 }
 
 .dtr-table {
@@ -1706,67 +1722,543 @@ tr.row-has-ot .cell-ot {
 }
 
 /* ==========================================================================
-   Responsive Adaptations (Tablet & Mobile)
+   Responsive Adaptations (Tablet & Mobile, 768px down to 320px)
    ========================================================================== */
 @media (max-width: 768px) {
+  /* Prevent horizontal page drift */
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+  }
+
+  /* Utility display classes */
+  .btn-text-short {
+    display: inline;
+  }
+
+  .btn-text-full {
+    display: none;
+  }
+
+  /* App Main layout */
+  .app-main {
+    padding: 12px 10px 40px;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  /* Header adjustments */
   .header-inner {
     flex-direction: column;
     align-items: stretch;
+    padding: 8px 12px;
+    gap: 8px;
   }
 
-  .header-actions {
+  .brand {
     justify-content: space-between;
     width: 100%;
   }
 
-  .target-tracker {
-    flex: 1;
+  .app-title {
+    font-size: 15px;
   }
 
-  .paper-time-card {
-    padding: 16px 12px 24px;
+  .app-subtitle {
+    display: none;
   }
 
-  .field-row-cols {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .card-summary-ribbon {
+  .header-actions {
     flex-direction: column;
+    align-items: stretch;
+    width: 100%;
     gap: 8px;
+  }
+
+  .header-actions .btn-group {
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .btn-header-action {
+    padding: 7px 10px;
+    min-height: 40px;
+  }
+
+  /* Tracker widget */
+  .target-tracker {
+    min-width: 0 !important;
+    width: 100%;
+    padding: 8px 12px;
+  }
+
+  .tracker-info {
+    gap: 8px;
+  }
+
+  .tracker-value {
+    font-size: 13px;
+  }
+
+  .inline-goal-input {
+    min-height: 32px;
+    padding: 2px 4px;
+    font-size: 12px;
+  }
+
+  /* Tabs bar */
+  .tabs-bar {
+    padding: 6px 10px;
+    gap: 8px;
+  }
+
+  .tabs-scroll-container {
+    flex: 1;
+    min-width: 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .card-tab {
+    padding: 6px 10px;
+    font-size: 12px;
+    min-height: 38px;
+  }
+
+  .add-card-btn {
+    min-height: 38px;
+    padding: 6px 10px;
+    flex-shrink: 0;
+  }
+
+  /* Toolbar */
+  .card-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .quick-fill-group {
+    display: flex;
+    width: 100%;
+    gap: 6px;
+  }
+
+  .quick-fill-group .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 40px;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .toolbar-center {
+    width: 100%;
+  }
+
+  .cutoff-widget {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    min-height: 40px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .cutoff-toggle-label {
+    min-height: 36px;
+  }
+
+  .cutoff-time-input {
+    min-height: 32px;
+    width: 44px;
+    font-size: 12px;
+  }
+
+  .toolbar-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .format-toggle {
+    min-height: 38px;
+    padding: 3px;
+  }
+
+  .toggle-opt {
+    min-height: 32px;
+    padding: 4px 10px;
+  }
+
+  /* Time Card Paper Container */
+  .paper-time-card {
+    padding: 14px 10px 20px;
+    border-radius: 4px;
+  }
+
+  .punch-hole-strip {
+    margin-top: -14px;
+    margin-bottom: 8px;
+  }
+
+  .punch-card-slot {
+    width: 36px;
+    height: 10px;
+  }
+
+  /* Header inside paper */
+  .card-paper-header.simplified-header {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+  }
+
+  .header-simple-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .card-main-title {
+    font-size: 18px;
+    letter-spacing: 1.5px;
+  }
+
+  .month-selector-badge {
+    width: 100%;
+    justify-content: center;
+    min-height: 42px;
+    padding: 6px 12px;
+  }
+
+  .field-month-picker {
+    min-height: 36px;
+    font-size: 13px;
+  }
+
+  /* Monthly Summary Ribbon (2x2 Grid) */
+  .card-summary-ribbon {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 8px 10px;
   }
 
   .ribbon-divider {
     display: none;
   }
 
-  .time-input {
-    font-size: 11px;
-    padding: 4px 1px;
+  .ribbon-box {
+    padding: 4px 6px;
+    align-items: center;
   }
 
-  .signature-grid {
+  .ribbon-title {
+    font-size: 9px;
+    letter-spacing: 0.3px;
+  }
+
+  .ribbon-val {
+    font-size: 15px;
+  }
+
+  /* DTR Table on Mobile */
+  .table-container {
+    position: relative;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+
+  .mobile-table-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(143, 52, 35, 0.08);
+    color: var(--card-rule);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 5px 8px;
+    border-bottom: 1px dashed var(--card-subrule);
+    text-align: center;
+    user-select: none;
+  }
+
+  .dtr-table {
+    min-width: 660px;
+  }
+
+  /* Sticky Columns: Day & Weekday */
+  th.col-day,
+  td.cell-day {
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    background: var(--bg-card);
+    width: 36px;
+    min-width: 36px;
+  }
+
+  th.col-weekday,
+  td.cell-weekday {
+    position: sticky;
+    left: 36px;
+    z-index: 5;
+    background: var(--bg-card);
+    width: 42px;
+    min-width: 42px;
+    border-right: 2px solid var(--card-rule) !important;
+  }
+
+  thead th.col-day,
+  thead th.col-weekday {
+    z-index: 6;
+    background: var(--bg-card-stripe);
+  }
+
+  tr.row-weekend td.cell-day,
+  tr.row-weekend td.cell-weekday {
+    background: var(--weekend-bg);
+  }
+
+  tfoot td.foot-total-label {
+    position: sticky;
+    left: 0;
+    z-index: 6;
+    background: var(--bg-card-stripe);
+  }
+
+  /* Inputs and buttons in table */
+  .time-input {
+    font-size: 13px;
+    min-height: 38px;
+    min-width: 68px;
+    padding: 6px 2px;
+  }
+
+  .cell-total {
+    font-size: 12px;
+  }
+
+  .btn-row-action {
+    min-width: 36px;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.8;
+  }
+
+  /* Grand Summary Section */
+  .grand-summary-section {
+    padding: 16px 12px;
+    margin-top: 6px;
+    border-radius: 8px;
+  }
+
+  .summary-section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .stats-overview-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    padding: 12px 10px;
+  }
+
+  .stat-value {
+    font-size: 20px;
+  }
+
+  .cards-table th,
+  .cards-table td {
+    padding: 8px 8px;
+    font-size: 11px;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    padding: 10px;
+  }
+
+  .modal-dialog {
+    max-width: 100%;
+    width: 100%;
+    max-height: 94vh;
+    display: flex;
+    flex-direction: column;
+    margin: 8px auto;
+  }
+
+  .modal-header {
+    padding: 12px 16px;
+  }
+
+  .modal-close {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-body {
+    padding: 14px 16px;
+    max-height: calc(94vh - 120px);
+  }
+
+  .modal-form-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 0;
+    gap: 10px;
+  }
+
+  .modal-time-inputs {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .form-control {
+    min-height: 42px;
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+
+  .theme-option {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+
+  .modal-footer {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .modal-footer .btn {
+    min-height: 44px;
+    flex: 1 1 120px;
+    justify-content: center;
+  }
+
+  /* Toast Notification */
+  .toast-container {
+    left: 12px;
+    right: 12px;
+    bottom: 16px;
+    align-items: center;
+  }
+
+  .toast {
+    width: 100%;
+    max-width: 420px;
+    min-height: 44px;
+    justify-content: center;
+  }
+}
+
+/* Screen widths <= 480px: Compact header icons to ensure 0% overflow */
+@media (max-width: 480px) {
+  .header-inner {
+    padding: 6px 8px;
+  }
+
+  .brand-badge {
+    padding: 4px 6px;
+  }
+
+  .punch-stamp {
+    display: none;
+  }
+
+  .header-btn-label {
+    display: none;
+  }
+
+  .btn-header-action {
+    padding: 8px;
+    min-width: 40px;
+    min-height: 40px;
+    justify-content: center;
+  }
+
+  .btn-header-action .btn-icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Extra small screens down to 320px */
+@media (max-width: 360px) {
+  .app-main {
+    padding: 8px 4px 30px;
+  }
+
+  .header-inner {
+    padding: 6px 6px;
+  }
+
+  .app-title {
+    font-size: 13px;
+  }
+
+  .paper-time-card {
+    padding: 10px 4px 14px;
   }
 
   .stats-overview-grid {
     grid-template-columns: 1fr;
   }
 
-  .card-toolbar {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
+  .card-summary-ribbon {
+    gap: 4px;
+    padding: 6px 6px;
   }
 
-  .toolbar-center {
-    justify-content: center;
+  .ribbon-title {
+    font-size: 8.5px;
   }
 
-  .toolbar-right {
-    justify-content: space-between;
+  .ribbon-val {
+    font-size: 13.5px;
+  }
+
+  .month-selector-badge {
+    gap: 4px;
+    padding: 4px 8px;
+  }
+
+  .month-selector-badge .field-label {
+    font-size: 9.5px;
+  }
+
+  .field-month-picker {
+    font-size: 12px;
+  }
+
+  .cutoff-widget {
+    padding: 4px 6px;
+  }
+
+  .cutoff-title {
+    font-size: 10px;
+  }
+
+  .cutoff-time-input {
+    width: 38px;
+    font-size: 11px;
   }
 }
